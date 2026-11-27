@@ -13,6 +13,7 @@ Routes, in order:
 - `SKILL.md` — the full skill: routes, input rules, prompt rules, generation, QC checks.
 - `skill.yaml` — skill metadata.
 - `scripts/motion_control_prep.py` — validates extensions/sizes, ffprobes both inputs, trims motion to the route limit, writes `motion_trimmed.mp4`, a 6-frame contact sheet, and `manifest.json`.
+- `local_engine/face_swap_dance.py` — **Local Engine v3**: renders a dancing video with OpenCV + ffmpeg only, no external web. YuNet landmark upper-face swap (model downloaded once, 228 KB, then offline). Verified 27 Nov 2026: Warung Girl × LovaLook dance, 15 s, 720×1280. See `local_engine/README.md` for the honest limits.
 
 ## Known limits (verified 27 Nov 2026)
 
