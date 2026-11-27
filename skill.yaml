@@ -1,0 +1,5 @@
+name: "motion-control"
+title: "Motion Control"
+description: "Animate a character image with a motion reference video, using Dreamina Motion Transfer in the browser, Wan 2.2 Animate for a repeatable open route, or Google Flow as a fallback."
+category: "Work and knowledge"
+include_in_prompt: false
