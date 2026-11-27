@@ -40,3 +40,19 @@ Needs: Python 3.10+, `opencv-python-headless` (4.10+), `numpy`, `ffmpeg`.
   mostly as the reference dancer, because mouth/chin/jaw (kept on
   purpose) carry a lot of identity. A full-body re-render would need a
   diffusion model (GPU / API) — that is out of scope for this engine.
+- v4 (`face_swap_dance_v4.py`): real full-face swap via InsightFace
+  INSwapper + ArcFace embedding + YuNet tracking. Identity transfer
+  measured: swapped face vs source character 0.799 cosine, vs original
+  dancer 0.211 — the character actually reads as the character now,
+  while pose/expression stay the dancer's. Needs `insightface` +
+  `onnxruntime` and models in `~/.insightface/models/` (buffalo_l +
+  inswapper_128.onnx, 529 MB, downloaded once, then offline). Slow on a
+  CPU-only VM (~4–6 s/frame); run long renders in the background.
+  Two traps: the source embedding MUST go through the model's `emap`
+  matrix first (raw embedding = generic face), and inswapper input is
+  RGB in [-1,1] while its output is RGB in [0,1] — use the official
+  `INSwapper.get()`, do not re-implement it.
+
+```bash
+python3 face_swap_dance_v4.py <character.jpg> <motion.mp4> <output.mp4>
+```
